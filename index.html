@@ -1,0 +1,389 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f5f8">
+<title>Wimble AI — Intelligence, Ready to Integrate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>
+:root {
+  --bg:#f5f5f8;
+  --ink:#171827;
+  --muted:#77798a;
+  --shadow:12px 12px 28px rgba(30,32,55,.08),-10px -10px 28px #fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.container{width:min(1180px,90%);margin:auto}
+
+nav{height:82px;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:10}
+.logo{display:flex;align-items:center;gap:10px;font-family:Manrope,sans-serif;font-size:24px;font-weight:800;letter-spacing:-1.5px}
+.logo-mark{width:35px;height:35px;border-radius:12px;background:#171827;color:white;display:grid;place-items:center;font-size:20px;box-shadow:4px 4px 10px #0003}
+.nav-links{display:flex;align-items:center;gap:32px;font-size:13px;font-weight:700;color:#696b7a}
+.nav-links a:hover{color:#8668f6}
+.nav-cta{padding:12px 19px;border-radius:14px;background:#191a29;color:white!important;box-shadow:5px 5px 12px #1414282b}
+
+.hero{min-height:520px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px;padding:65px 0 75px;position:relative}
+.hero-copy{position:relative;z-index:2}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:9px 15px;border-radius:30px;background:#ece8ff;color:#7054df;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;box-shadow:inset 2px 2px 5px #785ae614,inset -2px -2px 5px white}
+.eyebrow span{width:7px;height:7px;background:#8668f6;border-radius:50%}
+.hero h1{font-family:Manrope,sans-serif;font-size:clamp(43px,5.6vw,72px);line-height:1.08;letter-spacing:-4px;font-weight:800;margin:25px 0 20px;max-width:650px}
+.gradient-text{background:linear-gradient(100deg,#8262f5,#5a9cf4 65%,#55c7a2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-copy>p{max-width:440px;color:var(--muted);font-size:16px;line-height:1.8}
+.hero-actions{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap}
+.primary-btn,.secondary-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 23px;border-radius:15px;font-size:13px;font-weight:800;transition:.25s}
+.primary-btn{background:#191a29;color:white;box-shadow:6px 7px 16px #191a2933}
+.secondary-btn{background:#f5f5f8;color:#333447;box-shadow:6px 6px 14px #dedee6,-6px -6px 14px white}
+.primary-btn:hover,.secondary-btn:hover{transform:translateY(-4px)}
+
+.hero-art{min-height:385px;position:relative;display:grid;place-items:center}
+.orbit{width:330px;height:330px;border-radius:50%;position:absolute;background:linear-gradient(145deg,#eeeaff,#dcd5ff);box-shadow:18px 18px 38px #5c4aaf1f,-16px -16px 36px white;animation:float 7s ease-in-out infinite}
+.orbit:before{content:"";position:absolute;inset:27px;border:1px dashed #6e55d240;border-radius:50%}
+.center-object{width:150px;height:150px;border-radius:42px;background:linear-gradient(145deg,#a48cff,#7254e8);box-shadow:14px 16px 25px #6048c852,inset 5px 5px 12px #ffffff66,inset -6px -6px 12px #3c289926;display:grid;place-items:center;transform:rotate(-10deg);position:relative;z-index:2}
+.center-object svg{width:80px;height:80px}
+.float-card{position:absolute;z-index:3;border-radius:20px;padding:14px 17px;background:#fff;box-shadow:9px 10px 24px #1e1e601f,-5px -5px 15px #ffffffeb;display:flex;align-items:center;gap:11px;animation:float 5s ease-in-out infinite}
+.float-card small{display:block;color:#8b8c9a;font-size:10px;margin-bottom:3px}
+.float-card strong{font-size:13px}
+.float-icon{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;font-size:19px}
+.float-one{top:40px;left:0}
+.float-two{right:-5px;top:120px;animation-delay:-2s}
+.float-three{bottom:25px;left:35px;animation-delay:-1s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+
+.trust-strip{border-top:1px solid #e8e8ef;border-bottom:1px solid #e8e8ef;padding:23px 0;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.trust-label{color:#999aa7;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+.trust-item{color:#77798a;font-weight:800;font-size:13px;display:flex;align-items:center;gap:8px}
+.trust-dot{width:8px;height:8px;border-radius:50%}
+
+.products-section{padding:105px 0 90px}
+.section-heading{text-align:center;margin-bottom:48px}
+.section-heading .eyebrow{margin-bottom:18px}
+.section-heading h2{font-family:Manrope,sans-serif;font-size:clamp(32px,4vw,48px);letter-spacing:-2px;margin-bottom:12px}
+.section-heading p{color:var(--muted);font-size:14px}
+.product-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:27px}
+
+.product-card{background:#f5f5f8;border-radius:28px;padding:19px;box-shadow:var(--shadow);transition:transform .35s,box-shadow .35s;position:relative;overflow:hidden;border:1px solid #ffffffbf}
+.product-card:hover{transform:translateY(-7px);box-shadow:17px 19px 38px #1e20371f,-12px -12px 30px white}
+.product-art{height:210px;border-radius:22px;position:relative;display:grid;place-items:center;overflow:hidden}
+.product-art:before,.product-art:after{content:"";position:absolute;border-radius:50%;background:#ffffff3b}
+.product-art:before{width:180px;height:180px;top:-90px;right:-35px}
+.product-art:after{width:120px;height:120px;bottom:-65px;left:-20px}
+.art-purple{background:linear-gradient(135deg,#e4dcff,#c8baff)}
+.art-blue{background:linear-gradient(135deg,#d8edff,#a9d5ff)}
+.art-orange{background:linear-gradient(135deg,#ffe3d4,#ffc29f)}
+.art-green{background:linear-gradient(135deg,#d7f4e9,#a5e4cb)}
+.art-object{position:relative;z-index:2;width:120px;height:120px;border-radius:35px;display:grid;place-items:center;box-shadow:13px 16px 24px #2828462b,inset 5px 5px 12px #ffffff8c,inset -5px -5px 12px #28284617;transform:rotate(-8deg)}
+.art-object svg{width:65px;height:65px}
+.purple-object{background:linear-gradient(145deg,#aa91ff,#7758ed)}
+.blue-object{background:linear-gradient(145deg,#83c6ff,#468de6)}
+.orange-object{background:linear-gradient(145deg,#ffba92,#f18451)}
+.green-object{background:linear-gradient(145deg,#86e2bd,#40b88c)}
+.art-orbit{position:absolute;width:190px;height:190px;border:2px dashed #ffffffb3;border-radius:50%;z-index:1}
+
+.product-topline{display:flex;justify-content:space-between;align-items:center;margin:22px 3px 11px}
+.product-number{color:#a0a0ac;font-size:10px;font-weight:800;letter-spacing:1.3px}
+.product-label{padding:7px 11px;border-radius:30px;font-size:9px;font-weight:800;letter-spacing:.6px}
+.label-purple{background:#ebe5ff;color:#7758e8}
+.label-blue{background:#e2f1ff;color:#4489d8}
+.label-orange{background:#ffede3;color:#e17b45}
+.label-green{background:#e1f7ed;color:#329d75}
+.product-card h3{font-family:Manrope,sans-serif;font-size:25px;letter-spacing:-.8px;margin:0 3px 7px}
+.product-description{color:#858694;font-size:13px;margin:0 3px 19px}
+
+.pricing-box{background:#ffffffb3;border:1px solid #fffffff2;border-radius:19px;padding:17px;box-shadow:inset 3px 3px 8px #1e203709,inset -3px -3px 8px white}
+.pricing-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}
+.pricing-heading strong{font-size:12px}
+.pricing-heading span{font-size:9px;color:#999aa7;font-weight:800;letter-spacing:.8px}
+.price-row{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.price-option{background:#f4f4f8;border-radius:14px;padding:13px;box-shadow:4px 4px 10px #1e20370b,-3px -3px 8px white;min-width:0}
+.price-option small{color:#898a98;display:block;font-size:10px;font-weight:700;margin-bottom:7px}
+.price-option strong{font-family:Manrope,sans-serif;display:block;font-size:19px;letter-spacing:-.6px}
+.price-option em{display:block;font-size:10px;font-style:normal;color:#9293a0;margin-top:4px}
+.price-option.super{background:#211f35;color:white;box-shadow:5px 6px 14px #1e19372b}
+.price-option.super small,.price-option.super em{color:#c1badf}
+.price-option.super strong{font-size:20px}
+.price-option.super .rupee{font-size:15px;margin-top:5px;color:#fff}
+.price-option.super .capacity{font-size:9px;color:#c1badf;line-height:1.5;margin-top:8px}
+.pricing-note{color:#999aa7;font-size:10px;line-height:1.6;margin-top:12px}
+.product-action{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:17px}
+.product-action span{color:#999aa7;font-size:10px}
+.enquire-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border-radius:13px;color:white;background:#191a29;font-size:11px;font-weight:800;box-shadow:5px 6px 12px #14142826;transition:.25s}
+.enquire-btn:hover{transform:translateY(-3px);background:#7054df}
+
+.contact-section{padding:15px 0 95px}
+.contact-banner{position:relative;overflow:hidden;background:linear-gradient(115deg,#25223d,#51418d 55%,#7663c7);border-radius:28px;padding:47px 48px;display:flex;align-items:center;justify-content:space-between;gap:30px;color:white;box-shadow:14px 17px 35px #3c2d6e33}
+.contact-banner:after{content:"";position:absolute;width:330px;height:330px;right:15%;top:-230px;border:1px solid #ffffff21;border-radius:50%;box-shadow:0 0 0 35px #ffffff09,0 0 0 70px #ffffff06}
+.contact-content{position:relative;z-index:1}
+.contact-content small{color:#c8baff;font-size:10px;letter-spacing:1.7px;font-weight:800}
+.contact-content h2{font-family:Manrope,sans-serif;font-size:clamp(27px,4vw,39px);letter-spacing:-1.6px;margin:12px 0}
+.contact-content p{color:#d1cbe9;font-size:13px;line-height:1.7;max-width:470px}
+.whatsapp-btn{position:relative;z-index:1;background:#fff;color:#26233d;padding:16px 22px;border-radius:15px;font-size:12px;font-weight:800;white-space:nowrap;box-shadow:7px 8px 18px #00000026;transition:.25s}
+.whatsapp-btn:hover{transform:translateY(-4px)}
+
+footer{padding:28px 0;border-top:1px solid #e7e7ed}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.footer-inner p,.footer-links{color:#9293a0;font-size:11px}
+.footer-links{display:flex;gap:22px}
+.footer-links a:hover{color:#8668f6}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:800px){
+.hero{grid-template-columns:1fr;padding-top:55px;text-align:center}
+.hero-copy>p{margin:auto}
+.hero-actions{justify-content:center}
+.hero-art{min-height:360px}
+.product-grid{gap:18px}
+.contact-banner{padding:35px}
+}
+@media(max-width:600px){
+.container{width:91%}
+nav{height:72px}
+.nav-links{gap:14px;font-size:11px}
+.nav-links a:nth-child(2){display:none}
+.nav-cta{padding:10px 12px}
+.hero h1{letter-spacing:-2.5px}
+.hero-art{transform:scale(.88);margin:-10px 0}
+.trust-strip{justify-content:center}
+.trust-label{width:100%;text-align:center}
+.products-section{padding:75px 0 65px}
+.product-grid{grid-template-columns:1fr}
+.product-art{height:190px}
+.contact-banner{flex-direction:column;align-items:flex-start;padding:30px 25px}
+.footer-inner{justify-content:center;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){
+*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+.reveal{opacity:1;transform:none}
+}
+</style></head><body>
+<div class="container"><nav>
+  <a href="#" class="logo"><span class="logo-mark">w</span>wimble</a>
+  <div class="nav-links">
+    <a href="#products">Products</a>
+    <a href="#contact">Contact</a>
+    <a href="#products" class="nav-cta">Explore APIs ↗</a>
+  </div>
+</nav><section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow"><span></span> AI infrastructure</div>
+    <h1>Intelligence<br><span class="gradient-text">ready to integrate.</span></h1>
+    <p>Explore AI APIs built for applications, products and business workflows.</p>
+    <div class="hero-actions">
+      <a href="#products" class="primary-btn">Explore products ↗</a>
+      <a href="#contact" class="secondary-btn">Talk to our team</a>
+    </div>
+  </div>  <div class="hero-art">
+    <div class="orbit"></div>
+    <div class="center-object">
+      <svg viewBox="0 0 100 100" fill="none">
+        <path d="M18 32C18 18 38 18 50 38C62 18 82 18 82 32C82 46 62 65 50 75C38 65 18 46 18 32Z" stroke="white" stroke-width="7" stroke-linecap="round"/>
+        <path d="M30 50L42 61L69 35" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="float-card float-one"><div class="float-icon" style="background:#eee8ff">✦</div><div><small>Language</small><strong>Intelligence</strong></div></div>
+    <div class="float-card float-two"><div class="float-icon" style="background:#e3f2ff">◈</div><div><small>Multimodal</small><strong>Understanding</strong></div></div>
+    <div class="float-card float-three"><div class="float-icon" style="background:#e1f7ed">⌘</div><div><small>AI workflows</small><strong>Agentic systems</strong></div></div>
+  </div>
+</section><div class="trust-strip">
+  <span class="trust-label">Explore the intelligence stack</span>
+  <span class="trust-item"><i class="trust-dot" style="background:#8668f6"></i>Language</span>
+  <span class="trust-item"><i class="trust-dot" style="background:#5b9df5"></i>Multimodal</span>
+  <span class="trust-item"><i class="trust-dot" style="background:#ff9b65"></i>Agentic</span>
+  <span class="trust-item"><i class="trust-dot" style="background:#59c9a5"></i>Specialized</span>
+</div><section class="products-section" id="products">
+  <div class="section-heading reveal">
+    <div class="eyebrow"><span></span> Product catalogue</div>
+    <h2>Find your intelligence.</h2>
+    <p>Four API categories. Two ways to integrate.</p>
+  </div>  <div class="product-grid"><!-- PRODUCT 01 -->
+<article class="product-card reveal">
+  <div class="product-art art-purple">
+    <div class="art-orbit"></div>
+    <div class="art-object purple-object">
+      <svg viewBox="0 0 100 100" fill="none">
+        <path d="M20 23H80V65H52L34 82V65H20V23Z" stroke="white" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M34 39H66M34 51H57" stroke="white" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+  <div class="product-topline"><span class="product-number">PRODUCT 01</span><span class="product-label label-purple">LANGUAGE</span></div>
+  <h3>Language Intelligence</h3>
+  <p class="product-description">Text generation · Reasoning · Summarization</p>
+
+  <div class="pricing-box">
+    <div class="pricing-heading"><strong>Choose your plan</strong><span>PRICING</span></div>
+    <div class="price-row">
+      <div class="price-option">
+        <small>Pay as you go</small>
+        <strong>$0.10</strong><em>Input / 1M tokens</em>
+        <strong style="margin-top:8px">$0.50</strong><em>Output / 1M tokens</em>
+      </div>
+      <div class="price-option super">
+        <small>Annual Super · 10K users</small>
+        <strong>$2,499,000</strong>
+        <em>Per year · USD</em>
+        <strong class="rupee">₹23.13 crore</strong>
+        <div class="capacity">365-day licence<br>Agreed usage capacity</div>
+      </div>
+    </div>
+    <p class="pricing-note">Reference pay-as-you-go rates. Annual Super is a high-end pricing mockup, per selected API product, subject to contracted capacity.</p>
+  </div>
+  <div class="product-action">
+    <span>Explore API access</span>
+    <a class="enquire-btn" href="https://wa.me/919019199604?text=Hello%20Wimble%2C%20I%20am%20interested%20in%20Language%20Intelligence%20API.">Enquire ↗</a>
+  </div>
+</article>
+
+<!-- PRODUCT 02 -->
+<article class="product-card reveal">
+  <div class="product-art art-blue">
+    <div class="art-orbit"></div>
+    <div class="art-object blue-object">
+      <svg viewBox="0 0 100 100" fill="none">
+        <rect x="17" y="23" width="66" height="54" rx="9" stroke="white" stroke-width="5"/>
+        <circle cx="39" cy="42" r="7" stroke="white" stroke-width="4"/>
+        <path d="M21 68L43 51L55 61L66 49L80 67" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+  <div class="product-topline"><span class="product-number">PRODUCT 02</span><span class="product-label label-blue">MULTIMODAL</span></div>
+  <h3>Multimodal Intelligence</h3>
+  <p class="product-description">Vision · Audio · Document understanding</p>
+
+  <div class="pricing-box">
+    <div class="pricing-heading"><strong>Choose your plan</strong><span>PRICING</span></div>
+    <div class="price-row">
+      <div class="price-option">
+        <small>Pay as you go</small>
+        <strong>Usage</strong><em>Model-specific rates</em>
+      </div>
+      <div class="price-option super">
+        <small>Annual Super · 10K users</small>
+        <strong>$2,499,000</strong>
+        <em>Per year · USD</em>
+        <strong class="rupee">₹23.13 crore</strong>
+        <div class="capacity">365-day licence<br>Agreed usage capacity</div>
+      </div>
+    </div>
+    <p class="pricing-note">Annual Super is a high-end pricing mockup, per selected API product, subject to contracted capacity.</p>
+  </div>
+  <div class="product-action">
+    <span>Explore API access</span>
+    <a class="enquire-btn" href="https://wa.me/919019199604?text=Hello%20Wimble%2C%20I%20am%20interested%20in%20Multimodal%20Intelligence%20API.">Enquire ↗</a>
+  </div>
+</article>
+
+<!-- PRODUCT 03 -->
+<article class="product-card reveal">
+  <div class="product-art art-orange">
+    <div class="art-orbit"></div>
+    <div class="art-object orange-object">
+      <svg viewBox="0 0 100 100" fill="none">
+        <circle cx="50" cy="50" r="12" stroke="white" stroke-width="5"/>
+        <circle cx="22" cy="24" r="8" stroke="white" stroke-width="5"/>
+        <circle cx="78" cy="24" r="8" stroke="white" stroke-width="5"/>
+        <circle cx="22" cy="76" r="8" stroke="white" stroke-width="5"/>
+        <circle cx="78" cy="76" r="8" stroke="white" stroke-width="5"/>
+        <path d="M31 31L42 42M69 31L58 42M31 69L42 58M69 69L58 58" stroke="white" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+  <div class="product-topline"><span class="product-number">PRODUCT 03</span><span class="product-label label-orange">AGENTIC</span></div>
+  <h3>Agentic Intelligence</h3>
+  <p class="product-description">AI agents · Tool calling · Workflows</p>
+
+  <div class="pricing-box">
+    <div class="pricing-heading"><strong>Choose your plan</strong><span>PRICING</span></div>
+    <div class="price-row">
+      <div class="price-option">
+        <small>Pay as you go</small>
+        <strong>Usage</strong><em>Workflow-based rates</em>
+      </div>
+      <div class="price-option super">
+        <small>Annual Super · 10K users</small>
+        <strong>$2,499,000</strong>
+        <em>Per year · USD</em>
+        <strong class="rupee">₹23.13 crore</strong>
+        <div class="capacity">365-day licence<br>Agreed usage capacity</div>
+      </div>
+    </div>
+    <p class="pricing-note">Annual Super is a high-end pricing mockup, per selected API product, subject to contracted capacity.</p>
+  </div>
+  <div class="product-action">
+    <span>Explore API access</span>
+    <a class="enquire-btn" href="https://wa.me/919019199604?text=Hello%20Wimble%2C%20I%20am%20interested%20in%20Agentic%20Intelligence%20API.">Enquire ↗</a>
+  </div>
+</article>
+
+<!-- PRODUCT 04 -->
+<article class="product-card reveal">
+  <div class="product-art art-green">
+    <div class="art-orbit"></div>
+    <div class="art-object green-object">
+      <svg viewBox="0 0 100 100" fill="none">
+        <path d="M37 25L17 50L37 75M63 25L83 50L63 75M56 17L44 83" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+  <div class="product-topline"><span class="product-number">PRODUCT 04</span><span class="product-label label-green">SPECIALIZED</span></div>
+  <h3>Specialized Intelligence</h3>
+  <p class="product-description">Coding · Translation · Classification</p>
+
+  <div class="pricing-box">
+    <div class="pricing-heading"><strong>Choose your plan</strong><span>PRICING</span></div>
+    <div class="price-row">
+      <div class="price-option">
+        <small>Pay as you go</small>
+        <strong>Usage</strong><em>Task-specific rates</em>
+      </div>
+      <div class="price-option super">
+        <small>Annual Super · 10K users</small>
+        <strong>$2,499,000</strong>
+        <em>Per year · USD</em>
+        <strong class="rupee">₹23.13 crore</strong>
+        <div class="capacity">365-day licence<br>Agreed usage capacity</div>
+      </div>
+    </div>
+    <p class="pricing-note">Annual Super is a high-end pricing mockup, per selected API product, subject to contracted capacity.</p>
+  </div>
+  <div class="product-action">
+    <span>Explore API access</span>
+    <a class="enquire-btn" href="https://wa.me/919019199604?text=Hello%20Wimble%2C%20I%20am%20interested%20in%20Specialized%20Intelligence%20API.">Enquire ↗</a>
+  </div>
+</article>
+
+  </div>
+</section><section class="contact-section" id="contact">
+  <div class="contact-banner reveal">
+    <div class="contact-content">
+      <small>LET'S BUILD SOMETHING</small>
+      <h2>Ready to integrate AI?</h2>
+      <p>Discuss API access, Annual Super licensing, pricing and integration directly with our team.</p>
+    </div>
+    <a class="whatsapp-btn" href="https://wa.me/919019199604?text=Hello%20Wimble%2C%20I%20would%20like%20to%20discuss%20API%20integration." target="_blank" rel="noopener noreferrer">Chat on WhatsApp ↗</a>
+  </div>
+</section></div><footer>
+  <div class="container footer-inner">
+    <a href="#" class="logo"><span class="logo-mark">w</span>wimble</a>
+    <p>© 2026 Wimble AI. All rights reserved.</p>
+    <div class="footer-links"><a href="#products">Products</a><a href="#contact">Contact</a></div>
+  </div>
+</footer><script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, {threshold:0.12});
+
+document.querySelectorAll(".reveal").forEach((element) => {
+  observer.observe(element);
+});
+</script></body>
+</html>
