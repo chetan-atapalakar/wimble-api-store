@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080808">
+<meta name="theme-color" content="#090909">
 
-<title>Wimble AI — First Allocation Complete</title>
+<title>Allocation Closure | Wimble AI</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,12 +13,12 @@
 
 <style>
 :root {
-    --bg: #080808;
-    --card: #111111;
+    --bg: #090909;
+    --surface: #101010;
     --white: #f5f5f5;
-    --muted: #999999;
+    --muted: #999;
     --border: #292929;
-    --red: #ff4949;
+    --red: #e94b4b;
 }
 
 * {
@@ -32,18 +32,17 @@ body {
     color: var(--white);
     font-family: "DM Sans", sans-serif;
     min-height: 100vh;
-    overflow-x: hidden;
 }
 
 .container {
-    width: min(1000px, 90%);
+    width: min(1080px, 90%);
     margin: auto;
 }
 
 /* Navigation */
 
 nav {
-    height: 85px;
+    height: 82px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -53,124 +52,76 @@ nav {
 .logo {
     display: flex;
     align-items: center;
-    gap: 11px;
-    font-family: Manrope, sans-serif;
-    font-size: 25px;
-    font-weight: 800;
-    letter-spacing: -1.5px;
-    color: white;
+    gap: 10px;
     text-decoration: none;
+    color: white;
+    font-family: Manrope, sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -1.3px;
 }
 
 .logo-mark {
-    width: 36px;
-    height: 36px;
-    background: white;
-    color: black;
+    width: 35px;
+    height: 35px;
     display: grid;
     place-items: center;
-    border-radius: 11px;
-    font-size: 22px;
+    background: white;
+    color: black;
+    border-radius: 10px;
 }
 
-.nav-status {
+.status {
     display: flex;
     align-items: center;
     gap: 9px;
     font-size: 10px;
-    letter-spacing: 1.2px;
-    color: var(--muted);
     font-weight: 700;
+    letter-spacing: 1.2px;
+    color: #aaa;
 }
 
-.dot {
-    height: 8px;
-    width: 8px;
-    background: var(--red);
+.status-dot {
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
-    animation: blink 1.5s infinite;
+    background: var(--red);
+    animation: blink 1.7s infinite;
 }
 
-/* Main announcement */
+/* Main */
 
 main {
-    padding: 85px 0 100px;
+    padding: 105px 0 115px;
 }
 
-.heading {
+.notice-header {
+    max-width: 760px;
+    margin: 0 auto 40px;
     text-align: center;
-    margin-bottom: 55px;
-    animation: fadeUp .8s ease both;
 }
 
-.badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    padding: 10px 16px;
-    border: 1px solid #383838;
-    border-radius: 30px;
-    color: #c5c5c5;
+.eyebrow {
     font-size: 10px;
     font-weight: 700;
-    letter-spacing: 1.5px;
-    margin-bottom: 30px;
+    letter-spacing: 2px;
+    color: #999;
+    text-transform: uppercase;
+    margin-bottom: 22px;
 }
 
-h1 {
+.notice-header h1 {
     font-family: Manrope, sans-serif;
-    font-size: clamp(55px, 10vw, 95px);
-    line-height: 1;
-    letter-spacing: -6px;
+    font-size: clamp(34px, 5vw, 54px);
+    letter-spacing: -2px;
+    line-height: 1.2;
     font-weight: 800;
 }
 
-h1 span {
-    display: block;
-    color: var(--red);
-    margin-top: 9px;
-}
-
-.heading p {
+.notice-header p {
     color: var(--muted);
-    margin-top: 22px;
-    font-size: 13px;
-    letter-spacing: 1px;
-}
-
-/* Progress */
-
-.progress {
-    max-width: 470px;
-    margin: 0 auto 65px;
-    animation: fadeUp 1s ease both;
-}
-
-.progress-info {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 12px;
-    font-size: 11px;
-    color: var(--muted);
-}
-
-.progress-info strong {
-    color: white;
-}
-
-.progress-track {
-    width: 100%;
-    height: 4px;
-    background: #292929;
-    border-radius: 10px;
-    overflow: hidden;
-}
-
-.progress-fill {
-    height: 100%;
-    width: 100%;
-    background: white;
-    border-radius: 10px;
+    font-size: 14px;
+    margin-top: 15px;
 }
 
 /* Letter */
@@ -178,82 +129,84 @@ h1 span {
 .letter {
     max-width: 760px;
     margin: auto;
-    padding: 55px 60px;
-    background: var(--card);
+    padding: 55px 58px;
+    background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 13px;
-    animation: fadeUp 1.2s ease both;
+    border-radius: 10px;
 }
 
-.letter-label {
-    color: #858585;
+.letter-meta {
+    color: #888;
     font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 2px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
     text-transform: uppercase;
-    margin-bottom: 30px;
+    padding-bottom: 23px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 32px;
 }
 
 .letter h2 {
     font-family: Manrope, sans-serif;
-    font-size: 25px;
-    letter-spacing: -.7px;
-    margin-bottom: 25px;
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: -.5px;
+    margin-bottom: 27px;
 }
 
 .letter p {
-    color: #b7b7b7;
+    color: #b5b5b5;
     font-size: 14px;
     line-height: 2;
-    margin-bottom: 19px;
+    margin-bottom: 20px;
 }
 
 .letter strong {
     color: white;
-    font-weight: 700;
 }
 
-.closing-message {
+.subject {
     color: white !important;
-    font-size: 17px !important;
     font-weight: 700;
-    margin-top: 28px;
+    margin-bottom: 27px !important;
 }
 
 /* Signature */
 
 .signature {
     border-top: 1px solid var(--border);
-    margin-top: 40px;
-    padding-top: 28px;
+    margin-top: 38px;
+    padding-top: 27px;
 }
 
-.signature .regards {
-    color: #999;
-    font-size: 13px;
-    margin-bottom: 8px;
+.regards {
+    font-size: 13px !important;
+    color: #aaa !important;
+    margin-bottom: 12px !important;
 }
 
-.signature .name {
+.signature-name {
     font-family: Manrope, sans-serif;
-    color: white;
-    font-size: 23px;
+    font-size: 22px;
     font-weight: 800;
+    color: white;
     letter-spacing: -.5px;
-    margin-bottom: 4px;
+    margin-bottom: 5px;
 }
 
-.signature .designation {
-    font-size: 11px;
+.signature-role {
+    font-size: 10px;
     color: #888;
-    letter-spacing: 1px;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+    text-transform: uppercase;
 }
 
 /* Footer */
 
 footer {
     border-top: 1px solid var(--border);
-    padding: 28px 0;
+    padding: 27px 0;
 }
 
 .footer-inner {
@@ -272,26 +225,15 @@ footer {
 .footer-tag {
     font-size: 10px;
     color: #777;
-    letter-spacing: 1.5px;
     font-weight: 700;
+    letter-spacing: 1.3px;
 }
 
-/* Animations */
+/* Animation */
 
 @keyframes blink {
     0%, 100% { opacity: 1; }
-    50% { opacity: .25; }
-}
-
-@keyframes fadeUp {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    50% { opacity: .3; }
 }
 
 /* Mobile */
@@ -303,33 +245,29 @@ footer {
     }
 
     .logo {
-        font-size: 22px;
+        font-size: 21px;
     }
 
-    .nav-status {
+    .status {
         font-size: 8px;
         letter-spacing: .5px;
     }
 
     main {
-        padding: 65px 0;
+        padding: 70px 0;
     }
 
-    h1 {
-        font-size: 58px;
-        letter-spacing: -4px;
-    }
-
-    .heading {
-        margin-bottom: 45px;
+    .notice-header h1 {
+        font-size: 36px;
+        letter-spacing: -1.5px;
     }
 
     .letter {
-        padding: 32px 24px;
+        padding: 32px 23px;
     }
 
     .letter h2 {
-        font-size: 21px;
+        font-size: 20px;
     }
 
     .letter p {
@@ -342,10 +280,9 @@ footer {
     }
 }
 
-@media(prefers-reduced-motion:reduce) {
+@media(prefers-reduced-motion: reduce) {
     *, *::before, *::after {
         animation: none !important;
-        scroll-behavior: auto !important;
     }
 }
 
@@ -357,101 +294,98 @@ footer {
 <div class="container">
 
 <nav>
+
     <a href="#" class="logo">
         <span class="logo-mark">w</span>
         wimble
     </a>
 
-    <div class="nav-status">
-        <span class="dot"></span>
+    <div class="status">
+        <span class="status-dot"></span>
         REGISTRATIONS CLOSED
     </div>
+
 </nav>
 
 <main>
 
-    <section class="heading">
+    <section class="notice-header">
 
-        <div class="badge">
-            FIRST ALLOCATION · COMPLETED
+        <div class="eyebrow">
+            Wimble AI · Official Notice
         </div>
 
         <h1>
-            100/100.
-            <span>SOLD OUT.</span>
+            Initial Allocation<br>
+            Successfully Completed.
         </h1>
 
-        <p>ONE HUNDRED USERS. ONE NEW BEGINNING.</p>
-
-    </section>
-
-    <section class="progress">
-
-        <div class="progress-info">
-            <span>FIRST USER ALLOCATION</span>
-            <strong>100 / 100</strong>
-        </div>
-
-        <div class="progress-track">
-            <div class="progress-fill"></div>
-        </div>
+        <p>
+            Our initial allocation of 100 users has been reached.
+        </p>
 
     </section>
 
     <article class="letter">
 
-        <div class="letter-label">
-            An official announcement from Wimble AI
+        <div class="letter-meta">
+            Official Announcement
         </div>
 
-        <h2>To our first 100 users,</h2>
+        <h2>Dear Visitors and Business Partners,</h2>
 
-        <p>
-            When we opened Wimble AI, we made a commitment to
-            welcome only <strong>100 users</strong> in our first
-            allocation.
+        <p class="subject">
+            Subject: Closure of Initial User Allocation
         </p>
 
         <p>
-            Today, I'm happy to announce that all 100 places
-            have been successfully filled.
+            We are pleased to announce that Wimble AI has
+            reached the maximum allocation of 100 users
+            established for its initial access programme.
         </p>
 
         <p>
-            Thank you to everyone who believed in our vision,
-            trusted our platform and chose to become part of
-            this journey. Your support means more to us than
-            you might imagine.
+            Accordingly, registrations for the current
+            allocation are now officially closed.
         </p>
 
         <p>
-            As promised, registrations are now officially closed.
-            We will be dedicating our attention to improving
-            our infrastructure, strengthening our platform and
-            delivering a better experience to our existing users.
+            We sincerely appreciate the interest, trust
+            and support extended to Wimble AI by our users,
+            partners and prospective customers.
         </p>
 
         <p>
-            This milestone is not an ending. It is the beginning
-            of something we genuinely want to build with care,
-            consistency and purpose.
+            We apologise for any inconvenience this may
+            cause to those who were considering joining
+            the platform. Our immediate priority is to
+            strengthen our infrastructure, improve service
+            delivery and ensure a reliable experience
+            for our existing users.
         </p>
 
-        <p class="closing-message">
-            This is just the beginning.<br>
-            Stay tuned for what's next.
+        <p>
+            Further updates regarding future availability
+            will be communicated through our official channels.
+        </p>
+
+        <p>
+            Thank you for your understanding and continued
+            interest in Wimble AI.
         </p>
 
         <div class="signature">
 
-            <p class="regards">Yours sincerely,</p>
+            <p class="regards">
+                Yours sincerely,
+            </p>
 
-            <div class="name">
+            <div class="signature-name">
                 Chetan Parashu
             </div>
 
-            <div class="designation">
-                FOUNDER · WIMBLE AI
+            <div class="signature-role">
+                Founder · Wimble AI
             </div>
 
         </div>
@@ -464,10 +398,12 @@ footer {
 
     <div class="footer-inner">
 
-        <p>© 2026 Wimble AI. All rights reserved.</p>
+        <p>
+            © 2026 Wimble AI. All rights reserved.
+        </p>
 
         <div class="footer-tag">
-            OWN YOUR INTELLIGENCE.
+            INTELLIGENCE, READY TO INTEGRATE.
         </div>
 
     </div>
