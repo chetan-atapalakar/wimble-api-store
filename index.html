@@ -3,23 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#08090b">
+<meta name="theme-color" content="#080808">
 
-<title>Wimble AI — Allocation Complete</title>
+<title>Wimble AI — First Allocation Complete</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root {
-    --bg: #08090b;
-    --panel: #101114;
-    --white: #f4f4f5;
-    --muted: #85868e;
-    --red: #ff4545;
-    --border: #25262b;
-    --mono: "DM Mono", monospace;
+    --bg: #080808;
+    --card: #111111;
+    --white: #f5f5f5;
+    --muted: #999999;
+    --border: #292929;
+    --red: #ff4949;
 }
 
 * {
@@ -28,48 +27,17 @@
     box-sizing: border-box;
 }
 
-html {
-    scroll-behavior: smooth;
-}
-
 body {
-    min-height: 100vh;
     background: var(--bg);
     color: var(--white);
     font-family: "DM Sans", sans-serif;
+    min-height: 100vh;
     overflow-x: hidden;
 }
 
-/* Background */
-
-.background-grid {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    background-image:
-        linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px);
-    background-size: 45px 45px;
-}
-
-.background-glow {
-    position: fixed;
-    width: 600px;
-    height: 600px;
-    top: 20%;
-    left: 50%;
-    transform: translateX(-50%);
-    background: radial-gradient(circle, rgba(255,55,55,.07), transparent 70%);
-    pointer-events: none;
-    z-index: 0;
-}
-
 .container {
-    width: min(1100px, 90%);
+    width: min(1000px, 90%);
     margin: auto;
-    position: relative;
-    z-index: 2;
 }
 
 /* Navigation */
@@ -77,8 +45,8 @@ body {
 nav {
     height: 85px;
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
     border-bottom: 1px solid var(--border);
 }
 
@@ -86,20 +54,21 @@ nav {
     display: flex;
     align-items: center;
     gap: 11px;
-    color: white;
     font-family: Manrope, sans-serif;
     font-size: 25px;
     font-weight: 800;
     letter-spacing: -1.5px;
+    color: white;
+    text-decoration: none;
 }
 
 .logo-mark {
     width: 36px;
     height: 36px;
-    display: grid;
-    place-items: center;
     background: white;
     color: black;
+    display: grid;
+    place-items: center;
     border-radius: 11px;
     font-size: 22px;
 }
@@ -108,265 +77,216 @@ nav {
     display: flex;
     align-items: center;
     gap: 9px;
-    font-family: var(--mono);
     font-size: 10px;
+    letter-spacing: 1.2px;
     color: var(--muted);
-    letter-spacing: 1px;
-    text-transform: uppercase;
+    font-weight: 700;
 }
 
-.status-light {
-    width: 8px;
+.dot {
     height: 8px;
-    border-radius: 50%;
+    width: 8px;
     background: var(--red);
-    box-shadow: 0 0 12px var(--red);
-    animation: blink 1.2s infinite;
+    border-radius: 50%;
+    animation: blink 1.5s infinite;
 }
 
-/* Main */
+/* Main announcement */
 
 main {
-    min-height: calc(100vh - 165px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 75px 0;
+    padding: 85px 0 100px;
 }
 
-.announcement {
-    width: 100%;
-    max-width: 780px;
+.heading {
     text-align: center;
-    animation: appear 1s ease forwards;
+    margin-bottom: 55px;
+    animation: fadeUp .8s ease both;
 }
 
-.system-label {
+.badge {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    border: 1px solid rgba(255,69,69,.3);
-    background: rgba(255,69,69,.07);
-    padding: 11px 17px;
-    border-radius: 5px;
-    color: var(--red);
-    font-family: var(--mono);
+    gap: 9px;
+    padding: 10px 16px;
+    border: 1px solid #383838;
+    border-radius: 30px;
+    color: #c5c5c5;
     font-size: 10px;
-    letter-spacing: 1.7px;
-    text-transform: uppercase;
-    margin-bottom: 35px;
-}
-
-.system-label .status-light {
-    width: 7px;
-    height: 7px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 30px;
 }
 
 h1 {
     font-family: Manrope, sans-serif;
-    font-size: clamp(65px, 12vw, 112px);
+    font-size: clamp(55px, 10vw, 95px);
+    line-height: 1;
+    letter-spacing: -6px;
     font-weight: 800;
-    letter-spacing: -7px;
-    line-height: .95;
-    margin-bottom: 20px;
 }
 
-h1 .number {
-    color: white;
-}
-
-h1 .sold {
+h1 span {
     display: block;
     color: var(--red);
-    text-shadow: 0 0 35px rgba(255,69,69,.16);
-    animation: textBlink 2.5s infinite;
+    margin-top: 9px;
 }
 
-.headline-caption {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: #777880;
-    letter-spacing: 3px;
-    margin-bottom: 42px;
-    text-transform: uppercase;
+.heading p {
+    color: var(--muted);
+    margin-top: 22px;
+    font-size: 13px;
+    letter-spacing: 1px;
 }
 
 /* Progress */
 
-.progress-card {
-    width: 100%;
-    max-width: 530px;
-    margin: 0 auto 45px;
-    padding: 23px 25px;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    text-align: left;
+.progress {
+    max-width: 470px;
+    margin: 0 auto 65px;
+    animation: fadeUp 1s ease both;
 }
 
-.progress-top {
+.progress-info {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    margin-bottom: 16px;
-    font-family: var(--mono);
+    margin-bottom: 12px;
     font-size: 11px;
-}
-
-.progress-top span:first-child {
     color: var(--muted);
 }
 
-.progress-top span:last-child {
-    color: var(--red);
+.progress-info strong {
+    color: white;
 }
 
 .progress-track {
     width: 100%;
-    height: 5px;
-    background: #292a30;
+    height: 4px;
+    background: #292929;
     border-radius: 10px;
     overflow: hidden;
 }
 
 .progress-fill {
-    width: 100%;
     height: 100%;
-    background: var(--red);
-    box-shadow: 0 0 15px rgba(255,69,69,.6);
-    animation: progressIn 1.8s ease;
+    width: 100%;
+    background: white;
+    border-radius: 10px;
 }
 
-/* Message */
+/* Letter */
 
-.message {
-    max-width: 600px;
+.letter {
+    max-width: 760px;
     margin: auto;
+    padding: 55px 60px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    animation: fadeUp 1.2s ease both;
 }
 
-.message h2 {
+.letter-label {
+    color: #858585;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+}
+
+.letter h2 {
     font-family: Manrope, sans-serif;
-    font-size: 24px;
-    font-weight: 700;
+    font-size: 25px;
     letter-spacing: -.7px;
-    margin-bottom: 17px;
+    margin-bottom: 25px;
 }
 
-.message p {
+.letter p {
+    color: #b7b7b7;
     font-size: 14px;
     line-height: 2;
-    color: var(--muted);
+    margin-bottom: 19px;
 }
 
-.message .highlight {
+.letter strong {
     color: white;
     font-weight: 700;
 }
 
-.divider {
-    width: 55px;
-    height: 2px;
-    background: var(--red);
-    margin: 32px auto;
-    opacity: .8;
+.closing-message {
+    color: white !important;
+    font-size: 17px !important;
+    font-weight: 700;
+    margin-top: 28px;
 }
 
-/* Terminal */
+/* Signature */
 
-.terminal {
-    max-width: 530px;
-    margin: 42px auto 0;
-    background: #0d0e11;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 17px 20px;
-    text-align: left;
+.signature {
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+    padding-top: 28px;
 }
 
-.terminal-header {
-    display: flex;
-    justify-content: space-between;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 13px;
-    margin-bottom: 15px;
-    color: #777880;
-    font-family: var(--mono);
-    font-size: 9px;
-    letter-spacing: 1px;
+.signature .regards {
+    color: #999;
+    font-size: 13px;
+    margin-bottom: 8px;
 }
 
-.terminal-line {
-    font-family: var(--mono);
-    font-size: 11px;
-    line-height: 2.2;
-    color: #92939a;
-}
-
-.terminal-line .green {
-    color: #72d6a1;
-}
-
-.terminal-line .red {
-    color: var(--red);
-}
-
-.terminal-line .white {
+.signature .name {
+    font-family: Manrope, sans-serif;
     color: white;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -.5px;
+    margin-bottom: 4px;
 }
 
-.cursor {
-    display: inline-block;
-    width: 7px;
-    height: 13px;
-    background: var(--red);
-    vertical-align: middle;
-    margin-left: 4px;
-    animation: blink .8s infinite;
+.signature .designation {
+    font-size: 11px;
+    color: #888;
+    letter-spacing: 1px;
 }
 
 /* Footer */
 
 footer {
     border-top: 1px solid var(--border);
-    padding: 25px 0;
+    padding: 28px 0;
 }
 
 .footer-inner {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 15px;
+    justify-content: space-between;
     flex-wrap: wrap;
+    gap: 15px;
 }
 
 .footer-inner p {
-    color: #666770;
     font-size: 11px;
+    color: #777;
 }
 
-.footer-right {
-    color: #777880;
-    font-family: var(--mono);
+.footer-tag {
     font-size: 10px;
-    letter-spacing: 1px;
+    color: #777;
+    letter-spacing: 1.5px;
+    font-weight: 700;
 }
 
 /* Animations */
 
 @keyframes blink {
-    0%, 45%, 100% { opacity: 1; }
-    50%, 90% { opacity: .2; }
+    0%, 100% { opacity: 1; }
+    50% { opacity: .25; }
 }
 
-@keyframes textBlink {
-    0%, 94%, 100% { opacity: 1; }
-    96%, 98% { opacity: .55; }
-}
-
-@keyframes appear {
+@keyframes fadeUp {
     from {
         opacity: 0;
-        transform: translateY(22px);
+        transform: translateY(20px);
     }
     to {
         opacity: 1;
@@ -374,14 +294,10 @@ footer {
     }
 }
 
-@keyframes progressIn {
-    from { width: 0; }
-    to { width: 100%; }
-}
-
 /* Mobile */
 
 @media(max-width:600px) {
+
     nav {
         height: 72px;
     }
@@ -397,37 +313,27 @@ footer {
 
     main {
         padding: 65px 0;
-        min-height: calc(100vh - 140px);
     }
 
     h1 {
+        font-size: 58px;
         letter-spacing: -4px;
-        font-size: clamp(62px, 15vw, 85px);
     }
 
-    .headline-caption {
-        font-size: 9px;
-        letter-spacing: 2px;
+    .heading {
+        margin-bottom: 45px;
     }
 
-    .message h2 {
+    .letter {
+        padding: 32px 24px;
+    }
+
+    .letter h2 {
         font-size: 21px;
     }
 
-    .message p {
+    .letter p {
         font-size: 13px;
-    }
-
-    .progress-card {
-        padding: 19px;
-    }
-
-    .terminal {
-        padding: 15px;
-    }
-
-    .terminal-line {
-        font-size: 9px;
     }
 
     .footer-inner {
@@ -438,18 +344,15 @@ footer {
 
 @media(prefers-reduced-motion:reduce) {
     *, *::before, *::after {
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
+        animation: none !important;
         scroll-behavior: auto !important;
     }
 }
+
 </style>
 </head>
 
 <body>
-
-<div class="background-grid"></div>
-<div class="background-glow"></div>
 
 <div class="container">
 
@@ -460,133 +363,118 @@ footer {
     </a>
 
     <div class="nav-status">
-        <span class="status-light"></span>
+        <span class="dot"></span>
         REGISTRATIONS CLOSED
     </div>
 </nav>
 
 <main>
 
-<section class="announcement">
+    <section class="heading">
 
-    <div class="system-label">
-        <span class="status-light"></span>
-        SYSTEM NOTICE // ALLOCATION COMPLETE
-    </div>
+        <div class="badge">
+            FIRST ALLOCATION · COMPLETED
+        </div>
 
-    <h1>
-        <span class="number">100/100.</span>
-        <span class="sold">SOLD OUT.</span>
-    </h1>
+        <h1>
+            100/100.
+            <span>SOLD OUT.</span>
+        </h1>
 
-    <div class="headline-caption">
-        FIRST ALLOCATION // SUCCESSFULLY COMPLETED
-    </div>
+        <p>ONE HUNDRED USERS. ONE NEW BEGINNING.</p>
 
-    <div class="progress-card">
-        <div class="progress-top">
-            <span>USER ALLOCATION</span>
-            <span>100% COMPLETE</span>
+    </section>
+
+    <section class="progress">
+
+        <div class="progress-info">
+            <span>FIRST USER ALLOCATION</span>
+            <strong>100 / 100</strong>
         </div>
 
         <div class="progress-track">
             <div class="progress-fill"></div>
         </div>
-    </div>
 
-    <div class="message">
+    </section>
 
-        <h2>The first 100 users are officially onboard.</h2>
+    <article class="letter">
 
-        <p>
-            We opened our platform with a limited allocation of
-            <span class="highlight">100 users.</span>
-            Today, that allocation is complete.
-        </p>
+        <div class="letter-label">
+            An official announcement from Wimble AI
+        </div>
 
-        <p style="margin-top:18px;">
-            Thank you to everyone who believed in us and became
-            part of our first chapter.
-        </p>
-
-        <div class="divider"></div>
+        <h2>To our first 100 users,</h2>
 
         <p>
-            <span class="highlight">Registrations are now closed.</span>
+            When we opened Wimble AI, we made a commitment to
+            welcome only <strong>100 users</strong> in our first
+            allocation.
         </p>
 
-        <p style="margin-top:15px;">
-            We're taking this opportunity to focus on improving
-            the platform, strengthening infrastructure and
+        <p>
+            Today, I'm happy to announce that all 100 places
+            have been successfully filled.
+        </p>
+
+        <p>
+            Thank you to everyone who believed in our vision,
+            trusted our platform and chose to become part of
+            this journey. Your support means more to us than
+            you might imagine.
+        </p>
+
+        <p>
+            As promised, registrations are now officially closed.
+            We will be dedicating our attention to improving
+            our infrastructure, strengthening our platform and
             delivering a better experience to our existing users.
         </p>
 
-        <h2 style="margin-top:35px;">
-            This is just the beginning.
-        </h2>
+        <p>
+            This milestone is not an ending. It is the beginning
+            of something we genuinely want to build with care,
+            consistency and purpose.
+        </p>
 
-        <p>Stay tuned for what's next.</p>
+        <p class="closing-message">
+            This is just the beginning.<br>
+            Stay tuned for what's next.
+        </p>
 
-    </div>
+        <div class="signature">
 
-    <div class="terminal">
+            <p class="regards">Yours sincerely,</p>
 
-        <div class="terminal-header">
-            <span>WIMBLE // SYSTEM LOG</span>
-            <span>STATUS REPORT</span>
+            <div class="name">
+                Chetan Parashu
+            </div>
+
+            <div class="designation">
+                FOUNDER · WIMBLE AI
+            </div>
+
         </div>
 
-        <div class="terminal-line">
-            <span class="green">[SUCCESS]</span>
-            Initial allocation completed.
-        </div>
-
-        <div class="terminal-line">
-            <span class="green">[SUCCESS]</span>
-            100 / 100 user slots occupied.
-        </div>
-
-        <div class="terminal-line">
-            <span class="red">[CLOSED]</span>
-            New registrations disabled.
-        </div>
-
-        <div class="terminal-line">
-            <span class="white">[ACTIVE]</span>
-            Existing user services.
-        </div>
-
-        <div class="terminal-line">
-            <span class="green">[INFO]</span>
-            Awaiting next chapter.<span class="cursor"></span>
-        </div>
-
-    </div>
-
-</section>
+    </article>
 
 </main>
 
 <footer>
+
     <div class="footer-inner">
+
         <p>© 2026 Wimble AI. All rights reserved.</p>
-        <div class="footer-right">OWN YOUR INTELLIGENCE.</div>
+
+        <div class="footer-tag">
+            OWN YOUR INTELLIGENCE.
+        </div>
+
     </div>
+
 </footer>
 
 </div>
 
 </body>
 </html>
-
-What the new website communicates
-
-- 100/100 SOLD OUT: The main announcement.
-- Red blinking indicator: Registrations closed.
-- 100% progress bar: All allocations occupied.
-- System log: An official-looking status report.
-- Existing services ACTIVE: Reassures customers that their API access isn't being shut down.
-
-One important operational point: this is only the announcement page. Make sure you separately disable your registration and payment endpoints so new customers cannot purchase access through your backend.
-
-My design choice: Keep the website live. Let the SOLD OUT announcement become a milestone in Wimble AI's story.
